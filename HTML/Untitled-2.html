@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page_title">Game Zone - ක්‍රීඩා ලෝකය (Ultra Pro Edition)</title>
+    
+    <!-- Google Fonts & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #00f3ff;
+            --secondary-color: #ff0055;
+            --accent-color: #ffe600;
+            --gemini-gradient: linear-gradient(135deg, #1fa2ff, #12d8fa, #a6ffcb);
+            --bg-color: #040407;
+            --card-bg: rgba(12, 12, 22, 0.88);
+            --text-color: #ffffff;
+            --text-muted: #8d93a5;
+            --nav-bg: rgba(4, 4, 7, 0.92);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Rajdhani', Arial, sans-serif;
+            scroll-behavior: smooth;
+            cursor: none;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 243, 255, 0.14) 0%, transparent 35%),
+                radial-gradient(circle at 90% 80%, rgba(255, 0, 85, 0.14) 0%, transparent 35%),
+                linear-gradient(rgba(0, 243, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 243, 255, 0.04) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 30px 30px, 30px 30px;
+            background-attachment: fixed;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        /* --- Custom Cyber Laser Cursor (Dot & Outline) --- */
+        .cursor-dot {
+            width: 8px; height: 8px; background-color: var(--primary-color);
+            position: fixed; top: 0; left: 0; border-radius: 50%;
+            pointer-events: none; z-index: 9999; transform: translate(-50%, -50%);
+            box-shadow: 0 0 12px var(--primary-color);
+        }
+
+        .cursor-outline {
+            width: 36px; height: 36px; border: 2px solid var(--secondary-color);
+            position: fixed; top: 0; left: 0; border-radius: 50%;
+            pointer-events: none; z-index: 9998; transform: translate(-50%, -50%);
+            transition: width 0.15s ease, height 0.15s ease, border-color 0.15s ease;
+            box-shadow: 0 0 18px rgba(255, 0, 85, 0.5);
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            background: var(--nav-bg);
+            backdrop-filter: blur(20px);
+            color: var(--text-color);
+            text-align: center;
+            padding: 20px;
+            border-bottom: 2px solid var(--primary-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 0 25px rgba(0, 243, 255, 0.3);
+            transition: all 0.4s ease;
+        }
+
+        header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 32px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-color);
+            text-shadow: 0 0 20px var(--primary-color), 0 0 40px var(--secondary-color);
+        }
+
+        /* --- Top Left Dropdown Menu --- */
+        .top-left-menu {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+        }
+        .dropbtn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: #000;
+            padding: 10px 18px;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: 800;
+            font-family: 'Orbitron', sans-serif;
+            box-shadow: 0 0 15px var(--primary-color);
+            transition: all 0.3s;
+        }
+        .dropbtn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px var(--secondary-color);
+            color: #fff;
+        }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: rgba(12, 12, 22, 0.95);
+            min-width: 220px;
+            box-shadow: 0px 8px 25px 0px rgba(0, 243, 255, 0.4);
+            z-index: 1001;
+            border-radius: 8px;
+            border: 1px solid var(--primary-color);
+            text-align: left;
+            backdrop-filter: blur(15px);
+        }
+        .dropdown-content a {
+            color: var(--text-color);
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            transition: all 0.3s;
+            cursor: pointer;
+            font-size: 15px;
+        }
+        .dropdown-content a:hover {
+            background-color: var(--secondary-color);
+            color: #fff;
+            padding-left: 22px;
+        }
+        .top-left-menu:hover .dropdown-content {
+            display: block;
+        }
+
+        #languageView {
+            max-height: 250px;
+            overflow-y: auto;
+        }
+        #languageView::-webkit-scrollbar { width: 5px; }
+        #languageView::-webkit-scrollbar-thumb { background: var(--primary-color); border-radius: 5px; }
+
+        .back-btn {
+            text-align: center;
+            border-top: 1px solid var(--primary-color);
+            font-weight: bold;
+            background-color: rgba(0, 243, 255, 0.15);
+        }
+
+        /* --- Audio Controls --- */
+        .audio-controls {
+            padding: 12px 16px;
+            border-top: 1px solid var(--primary-color);
+            font-size: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .btn-group button {
+            background-color: var(--primary-color);
+            color: #000;
+            border: none;
+            padding: 5px 12px;
+            cursor: pointer;
+            border-radius: 3px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        .btn-group button:hover {
+            background-color: var(--secondary-color);
+            color: white;
+            box-shadow: 0 0 10px var(--secondary-color);
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 15px;
+        }
+        nav ul li {
+            display: inline-block;
+            margin: 0 15px;
+            position: relative;
+        }
+        nav a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            padding: 5px 0;
+        }
+        nav a:hover {
+            color: var(--accent-color);
+            text-shadow: 0 0 12px var(--accent-color);
+        }
+
+        /* --- Search Section --- */
+        .search-container {
+            text-align: center;
+            padding: 30px 20px;
+            background: var(--card-bg);
+            margin: 30px auto;
+            max-width: 650px;
+            border-radius: 12px;
+            border: 1px solid rgba(0, 243, 255, 0.4);
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.25);
+            backdrop-filter: blur(10px);
+            position: relative;
+            z-index: 2;
+            transition: all 0.4s ease;
+        }
+        .search-container h3 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+        }
+        .search-box {
+            padding: 12px;
+            width: 65%;
+            border-radius: 5px;
+            border: 1px solid var(--primary-color);
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            outline: none;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+        .search-box:focus {
+            box-shadow: 0 0 15px var(--primary-color);
+            border-color: var(--accent-color);
+        }
+        .search-btn {
+            padding: 12px 22px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: #000;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 800;
+            font-family: 'Orbitron', sans-serif;
+            margin-left: 8px;
+            transition: all 0.3s;
+            box-shadow: 0 0 15px var(--primary-color);
+        }
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px var(--secondary-color);
+            color: #fff;
+        }
+        .no-results {
+            display: none;
+            text-align: center;
+            color: var(--secondary-color);
+            font-size: 18px;
+            margin-top: 20px;
+            font-weight: bold;
+            text-shadow: 0 0 10px var(--secondary-color);
+        }
+
+        /* --- Hero Section with Particle Canvas --- */
+        .hero {
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding: 60px 20px;
+        }
+        #hero-canvas {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none;
+        }
+        .hero-content {
+            position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center;
+        }
+        .hero h2 {
+            font-family: 'Orbitron', sans-serif; font-size: 2.8rem; margin-bottom: 10px; text-transform: uppercase;
+            letter-spacing: 3px; color: var(--text-color); text-shadow: 0 0 25px var(--primary-color);
+        }
+        .hero h2 span { color: var(--secondary-color); text-shadow: 0 0 25px var(--secondary-color); }
+
+        /* --- Category & Cards --- */
+        .category-title {
+            text-align: center;
+            color: var(--primary-color);
+            margin-top: 40px;
+            margin-bottom: 10px;
+            font-size: 28px;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-bottom: 2px solid var(--secondary-color);
+            display: inline-block;
+            padding-bottom: 5px;
+            text-shadow: 0 0 15px var(--primary-color);
+        }
+        .category-wrapper { text-align: center; position: relative; z-index: 2; }
+
+        .container {
+            padding: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            perspective: 1000px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Advanced Animations for Cards */
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(40px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* 3D Tilt Game Cards */
+        .game-card {
+            background: var(--card-bg);
+            width: 320px;
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            box-shadow: 0 0 25px rgba(0, 243, 255, 0.15);
+            text-align: center;
+            transform-style: preserve-3d;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, background 0.4s ease;
+            animation: fadeInUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) backwards;
+        }
+        
+        /* Staggered animation delays for cards */
+        .game-card:nth-child(1) { animation-delay: 0.1s; }
+        .game-card:nth-child(2) { animation-delay: 0.2s; }
+        .game-card:nth-child(3) { animation-delay: 0.3s; }
+        .game-card:nth-child(4) { animation-delay: 0.4s; }
+        .game-card:nth-child(5) { animation-delay: 0.5s; }
+        .game-card:nth-child(6) { animation-delay: 0.6s; }
+        .game-card:nth-child(7) { animation-delay: 0.7s; }
+        .game-card:nth-child(8) { animation-delay: 0.8s; }
+        .game-card:nth-child(9) { animation-delay: 0.9s; }
+        .game-card:nth-child(10) { animation-delay: 1.0s; }
+
+        .game-card:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 15px 35px rgba(0, 243, 255, 0.4), 0 0 20px var(--secondary-color);
+            transform: translateY(-10px) rotateX(5deg);
+        }
+        
+        /* Anti-Download Image Settings */
+        .game-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            transform: translateZ(20px);
+            pointer-events: none; /* Prevents right-click */
+            -webkit-user-drag: none; /* Prevents dragging */
+            user-select: none;
+        }
+        
+        .game-card h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 22px;
+            color: var(--text-color);
+            margin-bottom: 10px;
+            transform: translateZ(25px);
+            text-shadow: 0 0 10px var(--primary-color);
+        }
+        .game-card p {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-bottom: 18px;
+            transform: translateZ(20px);
+        }
+        .game-card button {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: #000;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 800;
+            font-family: 'Orbitron', sans-serif;
+            transform: translateZ(30px);
+            transition: all 0.3s;
+            box-shadow: 0 0 15px var(--primary-color);
+        }
+        .game-card button:hover {
+            transform: translateZ(35px) scale(1.05);
+            color: #fff;
+            box-shadow: 0 0 25px var(--secondary-color);
+        }
+
+        /* --- Leaderboard Section --- */
+        .leaderboard-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 50px auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .more-rankings-btn {
+            margin-top: 25px;
+            padding: 12px 32px;
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 800;
+            font-size: 1rem;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            box-shadow: 0 0 20px var(--secondary-color);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .more-rankings-btn:hover {
+            transform: scale(1.06) translateY(-2px);
+            box-shadow: 0 0 35px var(--primary-color);
+            color: #000;
+        }
+
+        /* --- Player Roster Grid Modal --- */
+        .players-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .player-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            border-radius: 12px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .player-card:hover {
+            border-color: var(--secondary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 0, 85, 0.35);
+        }
+        .player-badge-rank {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(0, 243, 255, 0.2);
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .player-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: 2px solid var(--primary-color);
+            margin-bottom: 12px;
+            object-fit: cover;
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.5);
+        }
+        .player-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.15rem;
+            color: var(--text-color);
+            margin-bottom: 4px;
+        }
+        .player-stats-row {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            color: #d0d5e2;
+            margin-bottom: 6px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* --- Detailed Gamer Modal --- */
+        .gamer-detail-box {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            background: var(--card-bg);
+            border: 2px solid var(--accent-color);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 30px rgba(255, 230, 0, 0.3);
+            color: var(--text-color);
+            text-align: left;
+            position: relative;
+        }
+        .gamer-detail-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 15px;
+        }
+        .gamer-detail-header img {
+            width: 100px;
+            height: 100px;
+            border-radius: 10px;
+            border: 2px solid var(--primary-color);
+            object-fit: cover;
+        }
+        .gamer-info-text {
+            flex: 1;
+            padding-right: 20px;
+        }
+        .gamer-info-text h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        .gamer-bio {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-top: 15px;
+        }
+
+        /* --- Modals --- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.88);
+            backdrop-filter: blur(12px);
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 30px 0;
+        }
+        .gta-container, .mafia-container {
+            max-width: 850px;
+            margin: 20px auto;
+            padding: 30px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            border: 2px solid var(--primary-color);
+            box-shadow: 0 0 40px var(--primary-color);
+            transition: all 0.3s;
+        }
+        .gta-main-title, .mafia-main-title {
+            text-align: center; color: var(--text-color); font-family: 'Orbitron', sans-serif;
+            text-shadow: 0 0 15px var(--primary-color);
+        }
+        .gta-grid, .mafia-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .gta-card, .mafia-card {
+            background: rgba(0, 243, 255, 0.05);
+            padding: 18px;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .gta-card:hover, .mafia-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(255, 0, 85, 0.3);
+            border-color: var(--secondary-color);
+        }
+        .close-modal-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: #000;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: block;
+            margin: 25px auto 0 auto;
+            font-weight: 800;
+            font-family: 'Orbitron', sans-serif;
+            box-shadow: 0 0 15px var(--primary-color);
+            transition: all 0.3s;
+        }
+        .close-modal-btn:hover {
+            transform: scale(1.05);
+            color: #fff;
+            box-shadow: 0 0 25px var(--secondary-color);
+        }
+
+        /* --- SUPREME GEMINI AI CHATBOT WIDGET --- */
+        .chat-launcher {
+            position: fixed; bottom: 25px; right: 25px; width: 65px; height: 65px;
+            background: var(--gemini-gradient);
+            border-radius: 50%; display: flex; justify-content: center; align-items: center;
+            font-size: 1.8rem; color: #fff; box-shadow: 0 0 25px rgba(31, 162, 255, 0.6);
+            z-index: 4000; cursor: pointer; transition: all 0.3s ease; border: 2px solid #fff;
+        }
+        .chat-launcher:hover { transform: scale(1.1) rotate(10deg); box-shadow: 0 0 40px #12d8fa; }
+        .chat-badge {
+            position: absolute; top: -2px; right: -2px; width: 18px; height: 18px;
+            background: #00ff66; border-radius: 50%; border: 2px solid #000; box-shadow: 0 0 10px #00ff66;
+        }
+
+        .chat-widget {
+            position: fixed; bottom: 100px; right: 25px; width: 440px; height: 600px;
+            background: rgba(6, 6, 14, 0.98); border: 1.5px solid #1fa2ff;
+            border-radius: 18px; box-shadow: 0 0 50px rgba(31, 162, 255, 0.35);
+            backdrop-filter: blur(25px); z-index: 4000; display: flex; flex-direction: column;
+            overflow: hidden; opacity: 0; transform: translateY(30px) scale(0.9); pointer-events: none;
+            transition: all 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .chat-widget.active { opacity: 1; transform: translateY(0) scale(1); pointer-events: all; }
+
+        .chat-header {
+            background: rgba(31, 162, 255, 0.15); padding: 16px 20px;
+            border-bottom: 1px solid rgba(31, 162, 255, 0.4); display: flex;
+            justify-content: space-between; align-items: center;
+        }
+        .chat-bot-info { display: flex; align-items: center; gap: 12px; }
+        .bot-avatar {
+            width: 45px; height: 45px; border-radius: 50%; background: var(--gemini-gradient);
+            border: 2px solid #fff; display: flex; justify-content: center;
+            align-items: center; color: #fff; font-size: 1.4rem;
+            box-shadow: 0 0 15px rgba(31, 162, 255, 0.8);
+        }
+        .chat-bot-info h4 { font-family: 'Orbitron', sans-serif; font-size: 1rem; color: #fff; text-shadow: 0 0 10px #1fa2ff;}
+        .lang-indicator {
+            font-size: 0.7rem; color: #a6ffcb; background: rgba(166, 255, 203, 0.2);
+            padding: 2px 8px; border-radius: 4px; border: 1px solid rgba(166, 255, 203, 0.5); font-weight: bold;
+        }
+        .close-chat { color: var(--text-muted); font-size: 1.4rem; cursor: pointer; }
+        .close-chat:hover { color: var(--secondary-color); }
+
+        .chat-messages {
+            flex: 1; padding: 18px; overflow-y: auto; display: flex; flex-direction: column;
+            gap: 14px; scrollbar-width: thin; scrollbar-color: #1fa2ff transparent;
+        }
+        .msg {
+            max-width: 90%; padding: 12px 16px; border-radius: 12px; font-size: 0.95rem;
+            line-height: 1.5; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            word-wrap: break-word;
+        }
+        .msg.bot {
+            background: rgba(31, 162, 255, 0.1); border: 1px solid rgba(31, 162, 255, 0.3);
+            color: #e0f8ff; align-self: flex-start;
+        }
+        .msg.user {
+            background: rgba(255, 0, 85, 0.2); border: 1px solid rgba(255, 0, 85, 0.4);
+            color: #fff; align-self: flex-end;
+        }
+        .chat-suggestions {
+            padding: 10px 16px; display: flex; gap: 8px; overflow-x: auto;
+            background: rgba(0,0,0,0.4); border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        .chip {
+            white-space: nowrap; background: rgba(31, 162, 255, 0.1);
+            border: 1px solid rgba(31, 162, 255, 0.4); color: #1fa2ff;
+            padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; cursor: pointer;
+            transition: 0.2s;
+        }
+        .chip:hover { background: #1fa2ff; color: #000; box-shadow: 0 0 12px #1fa2ff; }
+
+        /* Game Card inside Chatbot */
+        .chat-game-card {
+            background: rgba(8, 8, 18, 0.9);
+            border: 1.5px solid #1fa2ff;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 8px;
+            box-shadow: 0 0 20px rgba(31, 162, 255, 0.25);
+        }
+        .chat-game-banner {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-bottom: 1px solid rgba(31, 162, 255, 0.3);
+        }
+        .chat-game-body {
+            padding: 12px;
+        }
+        .chat-game-title {
+            font-family: 'Orbitron', sans-serif;
+            color: #1fa2ff;
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .chat-game-badge {
+            background: var(--secondary-color);
+            color: #fff;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: sans-serif;
+        }
+        .chat-game-details {
+            font-size: 0.82rem;
+            color: #c0c6d8;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        .chat-game-specs {
+            background: rgba(0,0,0,0.5);
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            border-left: 3px solid #1fa2ff;
+            color: #e0e0e0;
+        }
+        
+        .typing-indicator {
+            display: flex; align-items: center; gap: 5px; padding: 10px;
+        }
+        .typing-dot {
+            width: 8px; height: 8px; background: #1fa2ff; border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out both;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); box-shadow: 0 0 10px #1fa2ff;}
+        }
+
+        .chat-input-container {
+            padding: 14px 16px; background: rgba(4, 4, 7, 0.95);
+            border-top: 1px solid rgba(31, 162, 255, 0.3); display: flex; gap: 10px; align-items: center;
+        }
+        .chat-input-container input {
+            flex: 1; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(31, 162, 255, 0.4);
+            padding: 10px 14px; border-radius: 8px; color: #fff; outline: none;
+        }
+        .send-btn {
+            background: var(--gemini-gradient); color: #000; border: none; width: 42px; height: 42px;
+            border-radius: 8px; display: flex; justify-content: center; align-items: center;
+            font-size: 1.1rem; cursor: pointer; transition: 0.2s; box-shadow: 0 0 15px rgba(31,162,255,0.5);
+        }
+        .send-btn:hover { transform: scale(1.05); color: #fff; }
+
+        footer {
+            text-align: center; padding: 25px; background: var(--nav-bg);
+            border-top: 2px solid var(--primary-color); color: var(--text-color);
+            margin-top: 60px; font-family: 'Orbitron', sans-serif;
+            text-shadow: 0 0 10px var(--primary-color);
+            transition: all 0.4s ease;
+        }
+
+        /* Light Mode Overrides */
+        body.light-mode { 
+            --bg-color: #f0f4f8; 
+            --card-bg: #ffffff;
+            --text-color: #111111;
+            --text-muted: #555555;
+            --nav-bg: #ffffff;
+        }
+        body.light-mode .search-box {
+            color: #000;
+            background: #f9f9f9;
+        }
+        body.light-mode .player-stats-row {
+            background: #f0f0f0;
+            color: #333;
+        }
+        body.light-mode .chat-widget {
+            background: rgba(255, 255, 255, 0.98);
+        }
+        body.light-mode .chat-input-container {
+            background: rgba(240, 240, 240, 0.95);
+        }
+        body.light-mode .chat-input-container input {
+            color: #000;
+        }
+        body.light-mode .msg.bot {
+            color: #000;
+        }
+        body.light-mode .chat-bot-info h4 {
+            color: #000;
+        }
+    </style>
+</head>
+<body id="top-page" oncontextmenu="return false;">
+
+    <!-- Cyber Laser Cursor (Dot & Outline) -->
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-outline" id="cursor-outline"></div>
+
+    <header>
+        <div class="top-left-menu">
+            <button class="dropbtn" data-i18n="menu_btn">☰ Menu</button>
+            <div class="dropdown-content" id="dropdownMenuContent">
+                <div id="mainMenuView">
+                    <a href="#top-page" data-i18n="menu_home">🏠 Home</a>
+                    <a href="javascript:void(0)" onclick="openAboutModal()" data-i18n="menu_about">ℹ️ About</a>
+                    <a href="javascript:void(0)" onclick="openSettingsMenu()" data-i18n="menu_settings">⚙️ Settings</a>
+                </div>
+                <div id="settingsView" style="display: none;">
+                    <a href="javascript:void(0)" onclick="openLanguageMenu()" data-i18n="setting_lang">🌐 Language</a>
+                    <a href="javascript:void(0)" onclick="setLightMode()" data-i18n="setting_light">☀️ Light Mode</a>
+                    <a href="javascript:void(0)" onclick="setDarkMode()" data-i18n="setting_dark">🌙 Dark Mode</a>
+                    <div class="audio-controls">
+                        <!-- BG Music Added Here -->
+                        <audio id="bgMusic" src="Aylex - Off Road (freetouse.com).mp3" loop></audio>
+                        <div class="btn-group">
+                            <span data-i18n="setting_music">🎵 Music:</span>
+                            <button onclick="playMusic()" data-i18n="setting_on">ON</button>
+                            <button onclick="pauseMusic()" data-i18n="setting_off">OFF</button>
+                        </div>
+                        <div class="volume-group" style="margin-top: 10px;">
+                            <span>🔊</span>
+                            <input type="range" id="volSlider" min="0" max="100" value="50" oninput="updateVolume()" style="width: 120px;">
+                            <span id="volValue" style="margin-left: 5px; font-weight: bold;">50</span>
+                        </div>
+                    </div>
+                    <a href="javascript:void(0)" onclick="closeSettingsMenu()" class="back-btn" data-i18n="setting_back">⬅️ Back</a>
+                </div>
+                <div id="languageView" style="display: none;">
+                    <!-- Pro Language Settings -->
+                    <a href="javascript:void(0)" onclick="changeLanguage('si')">🇱🇰 සිංහල (Sinhala)</a>
+                    <a href="javascript:void(0)" onclick="changeLanguage('en-uk')">🇬🇧 UK English</a>
+                    <a href="javascript:void(0)" onclick="changeLanguage('en-us')">🇺🇸 US English</a>
+                    <a href="javascript:void(0)" onclick="changeLanguage('ta')">🇮🇳 தமிழ் (Tamil)</a>
+                    <a href="javascript:void(0)" onclick="changeLanguage('ja')">🇯🇵 日本語 (Japanese)</a>
+                    <a href="javascript:void(0)" onclick="closeLanguageMenu()" class="back-btn" data-i18n="setting_back_lang">⬅️ Back</a>
+                </div>
+            </div>
+        </div>
+
+        <h1 data-i18n="header_title">ක්‍රීඩා ලෝකය (Game Zone)</h1>
+        <nav>
+            <ul>
+                <li><a href="#top-page" data-i18n="nav_home">මුල් පිටුව</a></li>
+                <li><a href="#cat-pc" data-i18n="cat_pc">PC Games</a></li>
+                <li><a href="#leaderboard-sec" data-i18n="nav_leaderboard">Top 100 Gamers</a></li>
+                <li><a href="javascript:void(0)" onclick="openAboutModal()" data-i18n="nav_about">අප ගැන</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Area with Particle Canvas -->
+    <section class="hero">
+        <canvas id="hero-canvas"></canvas>
+        <div class="hero-content">
+            <h2 data-i18n="hero_title">Welcome To The <span>GAMING ZONE</span></h2>
+            <p style="font-size: 1.1rem; max-width: 600px; margin-bottom: 20px;" data-i18n="hero_desc">
+                Explore top-tier PC Games with 3D Holographic UI and instant GEMINI-X Multilingual assistance.
+            </p>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <div id="search-section" class="search-container">
+        <h3 data-i18n="search_title">ඔබට අවශ්‍ය ක්‍රීඩාව සොයන්න</h3>
+        <input type="text" id="gameSearch" class="search-box" data-i18n-placeholder="search_placeholder" placeholder="ක්‍රීඩාවේ නම මෙතන ලියන්න (උදා: GTA, Valorant)..." onkeyup="searchGame()">
+        <button onclick="searchGame()" class="search-btn" data-i18n="search_btn">සොයන්න</button>
+    </div>
+
+    <!-- No Results Message -->
+    <div id="noResultsMsg" class="no-results" data-i18n="no_results">
+        ඔබ සෙවූ ක්‍රීඩාව මෙම වෙබ් අඩවියේ නොමැත!
+    </div>
+
+    <!-- 1. PC GAMES SECTION -->
+    <div class="category-wrapper" id="cat-pc">
+        <h2 class="category-title" data-i18n="cat_pc">පරිගණක ක්‍රීඩා (PC Games)</h2>
+    </div>
+    
+    <!-- EXTENDED GAMES CONTAINER -->
+    <div class="container">
+        <!-- Game 1 -->
+        <section class="game-card" data-keywords="gta gta6 gta vi pc">
+            <img src="https://images.unsplash.com/photo-1605901309584-818e25960b8f?auto=format&fit=crop&w=600&q=80" draggable="false" alt="Grand Theft Auto VI">
+            <h2>Grand Theft Auto VI</h2>
+            <p data-i18n="gta_desc">ලොව පුරා අතිශය ජනප්‍රිය GTA ශ්‍රේණියේ නවතම ක්‍රීඩාවයි.</p>
+            <button onclick="openGtaModal()" data-i18n="btn_more">වැඩිදුර විස්තර</button>
+        </section>
+
+        <!-- Game 2 -->
+        <section class="game-card" data-keywords="mafia mtoc pc">
+            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=600&q=80" draggable="false" alt="Mafia: The Old Country">
+            <h2>Mafia: The Old Country</h2>
+            <p data-i18n="mafia_desc">ප්‍රකට Mafia ක්‍රීඩා මාලාවේ 1900 දශකයේ පසුබිම කියවෙන නවතම දිගහැරුම.</p>
+            <button onclick="openMafiaModal()" data-i18n="btn_more">වැඩිදුර විස්තර</button>
+        </section>
+
+        <!-- Game 3 -->
+        <section class="game-card" data-keywords="cyberpunk 2077 sci fi pc">
+            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=80" draggable="false" alt="Cyberpunk 2077">
+            <h2>Cyberpunk 2077</h2>
+            <p data-i18n="cyberpunk_desc">අනාගත ලෝකයේ Night City හි සිදුවන සුපිරි Action RPG ක්‍රීඩාවකි.</p>
+            <button onclick="alert('Coming Soon!')" data-i18n="btn_more">වැඩිදුර විස්තර</button>
+        </section>
+
+        <!-- Game 4 -->
+        <section class="game-card" data-keywords="rdr2 red dead redemption 2 pc">
+            <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=600&q=80" draggable="false" alt="Red Dead Redemption 2">
+            <h2>Red Dead Redemption 2</h2>
+            <p data-i18n="rdr2_desc">1899 වසරේ ඇමරිකාවේ Wild West යුගය පදනම් කරගත් විශිෂ්ඨ ක්‍රීඩාවකි.</p>
+            <button onclick="alert('Coming Soon!')" data-i18n="btn_more">වැඩිදුර විස්තර</button>
+        </section>
+
+        <!-- Game 5 -->
+        <section class="game-card" data-keywords="witcher 3 wild hunt rpg pc">
+            <img src="https://images.unsplash.com/photo-1580234811432-526108500c2e?auto=format&fit=crop&w=600&q=80" draggable="false" alt="The Witcher 3">
+            <h2>The Witcher 3</h2>
+            <p data-i18n="witcher_desc">Geralt of Rivia නම් රාක්ෂයන් දඩයම් කරන්නාගේ අද්භූත වීර චාරිකාව.</p>
+            <button onclick="alert('Coming Soon!')" data-i18n="btn_more">වැඩිදුර විස්තර</button>
+        </section>
+
+        <!-- Game 6 -->
+        <section class="game-card" data-keywords="valorant riot fps pc shooter">
+            <img src="https://images.unsplash.com/photo-1538481199042-4809228eb5eb?auto=format&fit=crop&w=600&q=80" draggable="false" alt="Valorant">
+            <h2>Valorant</h2>
+            <p data-i18n="valorant_desc">Riot Games විසින් නිර්මාණය කළ ඉතා ජනප්‍රිය 5v5 Tactical Shooter ක්‍රීඩාවයි.</p>
+            <button onclick="alert('Coming Soon!')" data-i18n="btn_more">වැඩිදුර විස්තර</button>
+        </section>
+
+        <!-- Game 7 -->
+        <section class="game-card" data-keywords="cs2 counter strike fps pc">
+            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80" draggable="false" alt="Counter-Strike 2">
+            <h2>Counter-Strike 2</h2>
+            <p data-i18n="cs2_desc">CS:GO හි මීළඟ පරම්පරාව, ලොව ප්‍රමුඛතම තරඟකාරී Shooter ක්‍රීඩාව.</p>
+            <button onclick="alert('Coming Soon!')" data-i18n="btn_more">වැඩිදුර විස්තර</button>
+        </section>
+
+        <!-- Game 8 -->
+        <section class="game-card" data-keywords="elden ring rpg souls pc">
+            <img src="https://images.unsplash.com/photo-1601987077677-5346c0c57d3f?auto=format&fit=crop&w=600&q=80" draggable="false" alt="Elden Ring">
+            <h2>Elden Ring</h2>
+            <p data-i18n="elden_desc">2022 වසරේ Game of the Year සම්මානය දිනාගත් අතිවිශිෂ්ට Fantasy RPG ක්‍රීඩාව.</p>
+            <button onclick="alert('Coming Soon!')" data-i18n="btn_more">වැඩිදුර විස්තර</button>
+        </section>
+
+        <!-- Game 9 -->
+        <section class="game-card" data-keywords="god of war kratos pc action">
+            <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=600&q=80" draggable="false" alt="God of War">
+            <h2>God of War</h2>
+            <p data-i18n="gow_desc">Kratos සහ ඔහුගේ පුත්‍රයාගේ Norse මිත්‍යා කතා පසුබිම් කරගත් ගමන.</p>
+            <button onclick="alert('Coming Soon!')" data-i18n="btn_more">වැඩිදුර විස්තර</button>
+        </section>
+
+        <!-- Game 10 -->
+        <section class="game-card" data-keywords="minecraft sandbox pc builder">
+            <img src="https://images.unsplash.com/photo-1607513746994-51f73f9a7788?auto=format&fit=crop&w=600&q=80" draggable="false" alt="Minecraft">
+            <h2>Minecraft</h2>
+            <p data-i18n="mc_desc">ඔබගේ නිර්මාණශීලීත්වය උපරිමයෙන් පෙන්විය හැකි ලොව ජනප්‍රියතම Sandbox ක්‍රීඩාව.</p>
+            <button onclick="alert('Coming Soon!')" data-i18n="btn_more">වැඩිදුර විස්තර</button>
+        </section>
+    </div>
+
+    <!-- 2. LEADERBOARD SECTION WITH EXPANDABLE MORE -->
+    <div class="leaderboard-section" id="leaderboard-sec">
+        <h2 class="category-title" data-i18n="leaderboard_title">Top Gamer <span>Rankings</span></h2>
+        
+        <!-- MORE BUTTON triggers Top 100 generation -->
+        <button class="more-rankings-btn" onclick="openTop100Modal()" data-i18n="btn_top100">
+            <i class="fa-solid fa-fire"></i> VIEW TOP 100 GAMERS WORLDWIDE
+        </button>
+    </div>
+
+    <!-- ================= MODALS ================= -->
+    
+    <!-- TOP 100 GAMERS MODAL -->
+    <div id="top100Modal" class="modal-overlay">
+        <div class="gta-container" style="max-width: 1200px;">
+            <h2 class="gta-main-title"><i class="fa-solid fa-trophy" style="color: #ffd700;"></i> <span data-i18n="modal_top100_title">Top 100 Global Gamers</span></h2>
+            <p style="text-align: center; color: var(--text-muted); margin-bottom: 20px;" data-i18n="modal_top100_desc">
+                Touch any gamer card to view their full profile and stats!
+            </p>
+            <div class="players-grid" id="top100-grid">
+                <!-- Auto generated via JS -->
+            </div>
+            <button class="close-modal-btn" onclick="closeTop100Modal()" data-i18n="btn_close_1">වසා දමන්න (Close)</button>
+        </div>
+    </div>
+
+    <!-- INDIVIDUAL GAMER DETAIL MODAL -->
+    <div id="gamerDetailModal" class="modal-overlay" style="z-index: 2500;">
+        <div class="gta-container" style="max-width: 600px;" id="gamer-detail-content">
+            <!-- Details injected via JS -->
+        </div>
+    </div>
+
+    <!-- GTA Modal -->
+    <div id="gtaModal" class="modal-overlay">
+        <div class="gta-container">
+            <h2 class="gta-main-title" data-i18n="gta_modal_title">GTA 6 නිල තොරතුරු</h2>
+            <div class="gta-grid">
+                <div class="gta-card"><h3 data-i18n="gta_date_title">📅 දිනය</h3><p data-i18n="gta_date_val">2026 නොවැම්බර් 19</p></div>
+                <div class="gta-card"><h3 data-i18n="gta_char_title">👥 චරිත</h3><p data-i18n="gta_char_val">Jason සහ Lucia</p></div>
+                <div class="gta-card"><h3 data-i18n="gta_city_title">🗺️ නගරය</h3><p data-i18n="gta_city_val">Vice City (Leonida)</p></div>
+                <div class="gta-card"><h3 data-i18n="gta_plat_title">🎮 Platforms</h3><p data-i18n="gta_plat_val">PS5, Xbox Series X/S</p></div>
+            </div>
+            <p style="color: #ffe600; text-align: center; font-weight: bold;" data-i18n="gta_note">⚠️ මුලින්ම නිකුත් වෙන්නේ Single-player පමණි.</p>
+            <button class="close-modal-btn" onclick="closeGtaModal()" data-i18n="btn_close_1">වසා දමන්න</button>
+        </div>
+    </div>
+
+    <!-- Mafia Modal -->
+    <div id="mafiaModal" class="modal-overlay">
+        <div class="mafia-container">
+            <h2 class="mafia-main-title" data-i18n="mafia_modal_title">Mafia: The Old Country නිල තොරතුරු</h2>
+            <div class="mafia-grid">
+                <div class="mafia-card">
+                    <h3 data-i18n="mafia_date_title">නිකුත් වන කාලය</h3>
+                    <p data-i18n="mafia_date_desc">මෙම ක්‍රීඩාව <strong>2026 වසරේදී</strong> නිල වශයෙන් නිකුත් කිරීමට සැලසුම් කර ඇත.</p>
+                </div>
+                <div class="mafia-card">
+                    <h3 data-i18n="mafia_story_title">කතාව සහ පසුබිම</h3>
+                    <p data-i18n="mafia_story_desc">1900 දශකයේ <strong>Sicily (ඉතාලිය)</strong> දූපත මුල් කරගෙන කතාව ගෙතේ.</p>
+                </div>
+                <div class="mafia-card">
+                    <h3 data-i18n="mafia_gameplay_title">Gameplay</h3>
+                    <p data-i18n="mafia_gameplay_desc"><strong>Unreal Engine 5</strong> තාක්ෂණය නිසා ඉතාමත් තාත්වික Graphics අඩංගු වේ.</p>
+                </div>
+                <div class="mafia-card">
+                    <h3 data-i18n="mafia_plat_title">Platforms</h3>
+                    <p data-i18n="mafia_plat_desc"><strong>PS5, Xbox Series X/S</strong> මෙන්ම <strong>PC</strong> සඳහාද එකවර නිකුත් වේ.</p>
+                </div>
+            </div>
+            <p style="color: #ff0055; text-align: center; font-weight: bold;" data-i18n="mafia_note">
+                💡 විශේෂ කරුණ: සම්පූර්ණ හඬකැවීම් සිසිලියානු ඉතාලි භාෂාවෙන් ලබා දීමටද සූදානම් කර ඇත.
+            </p>
+            <button class="close-modal-btn" onclick="closeMafiaModal()" data-i18n="btn_close_2">වසා දමන්න</button>
+        </div>
+    </div>
+
+    <!-- About Modal -->
+    <div id="aboutModal" class="modal-overlay">
+        <div class="gta-container">
+            <h2 style="color: var(--primary-color);" data-i18n="about_title">අප ගැන (About Us)</h2>
+            <p style="font-size: 16px; color: var(--text-muted); text-align: center; margin-top: 15px;" data-i18n="about_desc">මෙම වෙබ් අඩවිය නිර්මාණය කරන ලද්දේ:</p>
+            <h2 style="color: var(--text-color); letter-spacing: 2px; margin: 20px 0; text-align: center; text-shadow: 0 0 15px var(--secondary-color);">I.G.Chanithu Harinjith</h2>
+            <button class="close-modal-btn" onclick="closeAboutModal()" data-i18n="btn_close_3">වසා දමන්න</button>
+        </div>
+    </div>
+
+    <!-- SUPREME GEMINI AI CHATBOT WIDGET -->
+    <div class="chat-launcher" id="chat-launcher">
+        <i class="fa-solid fa-microchip"></i>
+        <div class="chat-badge"></div>
+    </div>
+
+    <div class="chat-widget" id="chat-widget">
+        <div class="chat-header">
+            <div class="chat-bot-info">
+                <div class="bot-avatar"><i class="fa-solid fa-sparkles"></i></div>
+                <div>
+                    <h4>GEMINI-X <span class="lang-indicator">PRO ENGINE</span></h4>
+                    <p style="font-size: 0.72rem; color: var(--text-muted);">Highly Advanced Game Intelligence</p>
+                </div>
+            </div>
+            <i class="fa-solid fa-xmark close-chat" id="close-chat"></i>
+        </div>
+
+        <div class="chat-messages" id="chat-messages">
+            <div class="msg bot">
+                🤖 <strong>Gemini-X Pro Online!</strong> මම ඔයාගේ Advanced Gaming AI Assistant. මට ලෝකේ ඕනෑම ගේම් එකක් ගැන විස්තර, පින්තූර සහ Live Specs <strong>සෘජුවම Game UI Cards විදිහට</strong> පෙන්වන්න පුළුවන්!<br><br>
+                <em>Try typing: "GTA VI", "Free Fire", "Mafia"</em>
+            </div>
+        </div>
+
+        <div class="chat-suggestions">
+            <div class="chip" onclick="sendQuickMsg('GTA 6')">🎮 GTA VI</div>
+            <div class="chip" onclick="sendQuickMsg('Free Fire')">🔥 Free Fire</div>
+            <div class="chip" onclick="sendQuickMsg('PUBG Mobile')">🎯 PUBG</div>
+            <div class="chip" onclick="sendQuickMsg('Valorant')">🔫 Valorant</div>
+        </div>
+
+        <div class="chat-input-container">
+            <input type="text" id="chat-input" placeholder="Type here (e.g., Cyberpunk)..." onkeypress="handleKeyPress(event)">
+            <button class="send-btn" onclick="sendMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <footer>
+        <p data-i18n="footer_text">&copy; 2026 මගේ ICT ව්‍යාපෘතිය | Created By Chanithu | Pro Neon Edition</p>
+    </footer>
+
+    <script>
+        // --- 1. Custom Laser Cursor Tracking (Dot & Outline) ---
+        const cursorDot = document.getElementById('cursor-dot');
+        const cursorOutline = document.getElementById('cursor-outline');
+
+        window.addEventListener('mousemove', (e) => {
+            const posX = e.clientX;
+            const posY = e.clientY;
+            cursorDot.style.left = `${posX}px`;
+            cursorDot.style.top = `${posY}px`;
+            
+            cursorOutline.style.left = `${posX}px`;
+            cursorOutline.style.top = `${posY}px`;
+        });
+
+        // --- 2. Laser SFX Audio Synthesizer ---
+        const playLaserSFX = (freq = 600) => {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(100, ctx.currentTime + 0.1);
+                gain.gain.setValueAtTime(0.02, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.1);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.1);
+            } catch(e) {}
+        };
+
+        // --- Settings Menu Controllers (Added Pro Features) ---
+        function openSettingsMenu() {
+            document.getElementById('mainMenuView').style.display = 'none';
+            document.getElementById('settingsView').style.display = 'block';
+            document.getElementById('languageView').style.display = 'none';
+            playLaserSFX(700);
+        }
+        
+        function closeSettingsMenu() {
+            document.getElementById('settingsView').style.display = 'none';
+            document.getElementById('mainMenuView').style.display = 'block';
+            playLaserSFX(500);
+        }
+
+        function openLanguageMenu() {
+            document.getElementById('settingsView').style.display = 'none';
+            document.getElementById('languageView').style.display = 'block';
+            playLaserSFX(700);
+        }
+
+        function closeLanguageMenu() {
+            document.getElementById('languageView').style.display = 'none';
+            document.getElementById('settingsView').style.display = 'block';
+            playLaserSFX(500);
+        }
+
+        // --- Light Mode / Dark Mode Toggle ---
+        function setLightMode() {
+            document.body.classList.add('light-mode');
+            playLaserSFX(800);
+        }
+
+        function setDarkMode() {
+            document.body.classList.remove('light-mode');
+            playLaserSFX(800);
+        }
+
+        // --- Audio Control Functions ---
+        const bgMusic = document.getElementById('bgMusic');
+        const volSlider = document.getElementById('volSlider');
+        const volValue = document.getElementById('volValue');
+
+        function playMusic() {
+            bgMusic.play().catch(e => console.log("Audio play prevented by browser:", e));
+            playLaserSFX(600);
+        }
+
+        function pauseMusic() {
+            bgMusic.pause();
+            playLaserSFX(400);
+        }
+
+        function updateVolume() {
+            const vol = volSlider.value;
+            bgMusic.volume = vol / 100;
+            volValue.innerText = vol;
+        }
+
+        // Initialize Audio Volume
+        bgMusic.volume = volSlider.value / 100;
+
+        // --- Multi-Language Dictionary Engine ---
+        const translations = {
+            'si': {
+                'menu_btn': '☰ Menu', 'menu_home': '🏠 මුල් පිටුව', 'menu_about': 'ℹ️ අප ගැන', 'menu_settings': '⚙️ Settings',
+                'setting_lang': '🌐 භාෂාව (Language)', 'setting_light': '☀️ Light Mode', 'setting_dark': '🌙 Dark Mode',
+                'setting_music': '🎵 Music:', 'setting_on': 'ON', 'setting_off': 'OFF',
+                'setting_back': '⬅️ ආපසු', 'setting_back_lang': '⬅️ ආපසු',
+                'header_title': 'ක්‍රීඩා ලෝකය (Game Zone)', 'nav_home': 'මුල් පිටුව', 'cat_pc': 'පරිගණක ක්‍රීඩා (PC Games)', 
+                'nav_leaderboard': 'Top 100 Gamers', 'nav_about': 'අප ගැන', 'hero_title': 'Welcome To The <span>GAMING ZONE</span>',
+                'hero_desc': 'Explore top-tier PC Games with 3D Holographic UI and instant GEMINI-X Multilingual assistance.',
+                'search_title': 'ඔබට අවශ්‍ය ක්‍රීඩාව සොයන්න', 'search_placeholder': 'ක්‍රීඩාවේ නම මෙතන ලියන්න (උදා: GTA, Valorant)...', 
+                'search_btn': 'සොයන්න', 'no_results': 'ඔබ සෙවූ ක්‍රීඩාව මෙම වෙබ් අඩවියේ නොමැත!',
+                'gta_desc': 'ලොව පුරා අතිශය ජනප්‍රිය GTA ශ්‍රේණියේ නවතම ක්‍රීඩාවයි.', 'mafia_desc': 'ප්‍රකට Mafia ක්‍රීඩා මාලාවේ 1900 දශකයේ පසුබිම කියවෙන නවතම දිගහැරුම.',
+                'cyberpunk_desc': 'අනාගත ලෝකයේ Night City හි සිදුවන සුපිරි Action RPG ක්‍රීඩාවකි.', 'rdr2_desc': '1899 වසරේ ඇමරිකාවේ Wild West යුගය පදනම් කරගත් විශිෂ්ඨ ක්‍රීඩාවකි.',
+                'witcher_desc': 'Geralt of Rivia නම් රාක්ෂයන් දඩයම් කරන්නාගේ අද්භූත වීර චාරිකාව.', 'valorant_desc': 'Riot Games විසින් නිර්මාණය කළ ඉතා ජනප්‍රිය 5v5 Tactical Shooter ක්‍රීඩාවයි.',
+                'cs2_desc': 'CS:GO හි මීළඟ පරම්පරාව, ලොව ප්‍රමුඛතම තරඟකාරී Shooter ක්‍රීඩාව.', 'elden_desc': '2022 වසරේ Game of the Year සම්මානය දිනාගත් අතිවිශිෂ්ට Fantasy RPG ක්‍රීඩාව.',
+                'gow_desc': 'Kratos සහ ඔහුගේ පුත්‍රයාගේ Norse මිත්‍යා කතා පසුබිම් කරගත් ගමන.', 'mc_desc': 'ඔබගේ නිර්මාණශීලීත්වය උපරිමයෙන් පෙන්විය හැකි ලොව ජනප්‍රියතම Sandbox ක්‍රීඩාව.',
+                'btn_more': 'වැඩිදුර විස්තර', 'leaderboard_title': 'Top Gamer <span>Rankings</span>', 'btn_top100': 'VIEW TOP 100 GAMERS WORLDWIDE',
+                'modal_top100_title': 'Top 100 Global Gamers', 'modal_top100_desc': 'Touch any gamer card to view their full profile and stats!',
+                'gta_modal_title': 'GTA 6 නිල තොරතුරු', 'gta_date_title': '📅 දිනය', 'gta_date_val': '2026 නොවැම්බර් 19', 
+                'gta_char_title': '👥 චරිත', 'gta_char_val': 'Jason සහ Lucia', 'gta_city_title': '🗺️ නගරය', 'gta_city_val': 'Vice City (Leonida)',
+                'gta_plat_title': '🎮 Platforms', 'gta_plat_val': 'PS5, Xbox Series X/S', 'gta_note': '⚠️ මුලින්ම නිකුත් වෙන්නේ Single-player පමණි.',
+                'mafia_modal_title': 'Mafia: The Old Country නිල තොරතුරු', 'mafia_date_title': 'නිකුත් වන කාලය', 
+                'mafia_date_desc': 'මෙම ක්‍රීඩාව <strong>2026 වසරේදී</strong> නිල වශයෙන් නිකුත් කිරීමට සැලසුම් කර ඇත.',
+                'mafia_story_title': 'කතාව සහ පසුබිම', 'mafia_story_desc': '1900 දශකයේ <strong>Sicily (ඉතාලිය)</strong> දූපත මුල් කරගෙන කතාව ගෙතේ.',
+                'mafia_gameplay_title': 'Gameplay', 'mafia_gameplay_desc': '<strong>Unreal Engine 5</strong> තාක්ෂණය නිසා ඉතාමත් තාත්වික Graphics අඩංගු වේ.',
+                'mafia_plat_title': 'Platforms', 'mafia_plat_desc': '<strong>PS5, Xbox Series X/S</strong> මෙන්ම <strong>PC</strong> සඳහාද එකවර නිකුත් වේ.',
+                'mafia_note': '💡 විශේෂ කරුණ: සම්පූර්ණ හඬකැවීම් සිසිලියානු ඉතාලි භාෂාවෙන් ලබා දීමටද සූදානම් කර ඇත.',
+                'btn_close_1': 'වසා දමන්න (Close)', 'btn_close_2': 'වසා දමන්න', 'btn_close_3': 'වසා දමන්න',
+                'about_title': 'අප ගැන (About Us)', 'about_desc': 'මෙම වෙබ් අඩවිය නිර්මාණය කරන ලද්දේ:',
+                'footer_text': '© 2026 මගේ ICT ව්‍යාපෘතිය | Created By Chanithu | Pro Neon Edition'
+            },
+            'en-uk': {
+                'menu_btn': '☰ Menu', 'menu_home': '🏠 Home', 'menu_about': 'ℹ️ About Us', 'menu_settings': '⚙️ Settings',
+                'setting_lang': '🌐 Language', 'setting_light': '☀️ Light Mode', 'setting_dark': '🌙 Dark Mode',
+                'setting_music': '🎵 Music:', 'setting_on': 'ON', 'setting_off': 'OFF',
+                'setting_back': '⬅️ Back', 'setting_back_lang': '⬅️ Back',
+                'header_title': 'Game Zone', 'nav_home': 'Home', 'cat_pc': 'PC Games', 'nav_leaderboard': 'Top 100 Gamers',
+                'nav_about': 'About Us', 'hero_title': 'Welcome To The <span>GAMING ZONE</span>',
+                'hero_desc': 'Explore top-tier PC Games with 3D Holographic UI and instant GEMINI-X Multilingual assistance.',
+                'search_title': 'Search Your Favourite Game', 'search_placeholder': 'Type game name here (e.g. GTA, Valorant)...',
+                'search_btn': 'Search', 'no_results': 'The game you searched for was not found!',
+                'gta_desc': 'The latest release in the globally acclaimed GTA series.', 'mafia_desc': 'The newest chapter of the Mafia series set in the 1900s.',
+                'cyberpunk_desc': 'A futuristic super Action RPG game taking place in Night City.', 'rdr2_desc': 'A magnificent game based on the American Wild West in 1899.',
+                'witcher_desc': 'The mysterious adventure of Geralt of Rivia, the monster hunter.', 'valorant_desc': 'A highly popular 5v5 Tactical Shooter created by Riot Games.',
+                'cs2_desc': 'The next generation of CS:GO, the world\'s leading competitive shooter.', 'elden_desc': 'The spectacular Fantasy RPG that won the 2022 Game of the Year award.',
+                'gow_desc': 'The journey of Kratos and his son based on Norse mythology.', 'mc_desc': 'The world\'s most popular Sandbox game where you can showcase your creativity.',
+                'btn_more': 'More Details', 'leaderboard_title': 'Top Gamer <span>Rankings</span>', 'btn_top100': 'VIEW TOP 100 GAMERS WORLDWIDE',
+                'modal_top100_title': 'Top 100 Global Gamers', 'modal_top100_desc': 'Touch any gamer card to view their full profile and stats!',
+                'gta_modal_title': 'GTA 6 Official Info', 'gta_date_title': '📅 Date', 'gta_date_val': 'November 19, 2026', 
+                'gta_char_title': '👥 Characters', 'gta_char_val': 'Jason and Lucia', 'gta_city_title': '🗺️ City', 'gta_city_val': 'Vice City (Leonida)',
+                'gta_plat_title': '🎮 Platforms', 'gta_plat_val': 'PS5, Xbox Series X/S', 'gta_note': '⚠️ Initially releasing only as Single-player.',
+                'mafia_modal_title': 'Mafia: The Old Country Info', 'mafia_date_title': 'Release Window', 
+                'mafia_date_desc': 'This game is scheduled to be officially released in <strong>2026</strong>.',
+                'mafia_story_title': 'Story & Setting', 'mafia_story_desc': 'The story revolves around the island of <strong>Sicily (Italy)</strong> in the 1900s.',
+                'mafia_gameplay_title': 'Gameplay', 'mafia_gameplay_desc': 'Contains highly realistic graphics thanks to <strong>Unreal Engine 5</strong> technology.',
+                'mafia_plat_title': 'Platforms', 'mafia_plat_desc': 'Releasing simultaneously for <strong>PS5, Xbox Series X/S</strong> and <strong>PC</strong>.',
+                'mafia_note': '💡 Special Note: Full voice acting will also be provided in Sicilian Italian.',
+                'btn_close_1': 'Close Window', 'btn_close_2': 'Close', 'btn_close_3': 'Close',
+                'about_title': 'About Us', 'about_desc': 'This website was created by:',
+                'footer_text': '© 2026 My ICT Project | Created By Chanithu | Pro Neon Edition'
+            },
+            'en-us': {
+                'menu_btn': '☰ Menu', 'menu_home': '🏠 Home', 'menu_about': 'ℹ️ About Us', 'menu_settings': '⚙️ Settings',
+                'setting_lang': '🌐 Language', 'setting_light': '☀️ Light Mode', 'setting_dark': '🌙 Dark Mode',
+                'setting_music': '🎵 Music:', 'setting_on': 'ON', 'setting_off': 'OFF',
+                'setting_back': '⬅️ Back', 'setting_back_lang': '⬅️ Back',
+                'header_title': 'Gaming Zone', 'nav_home': 'Home', 'cat_pc': 'PC Games', 'nav_leaderboard': 'Top 100 Gamers',
+                'nav_about': 'About Us', 'hero_title': 'Welcome To The <span>GAMING ZONE</span>',
+                'hero_desc': 'Explore top-tier PC Games with 3D Holographic UI and instant GEMINI-X Multilingual assistance.',
+                'search_title': 'Search Your Favorite Game', 'search_placeholder': 'Type game name here (e.g., GTA, Valorant)...',
+                'search_btn': 'Search', 'no_results': 'We couldn\'t find the game you searched for!',
+                'gta_desc': 'The latest release in the globally acclaimed GTA franchise.', 'mafia_desc': 'The newest chapter of the Mafia franchise set in the 1900s.',
+                'cyberpunk_desc': 'A futuristic super Action RPG game taking place in Night City.', 'rdr2_desc': 'A magnificent game based on the American Wild West in 1899.',
+                'witcher_desc': 'The mysterious adventure of Geralt of Rivia, the monster hunter.', 'valorant_desc': 'A highly popular 5v5 Tactical Shooter created by Riot Games.',
+                'cs2_desc': 'The next generation of CS:GO, the world\'s leading competitive shooter.', 'elden_desc': 'The spectacular Fantasy RPG that won the 2022 Game of the Year award.',
+                'gow_desc': 'The journey of Kratos and his son based on Norse mythology.', 'mc_desc': 'The world\'s most popular Sandbox game where you can showcase your creativity.',
+                'btn_more': 'More Details', 'leaderboard_title': 'Top Gamer <span>Rankings</span>', 'btn_top100': 'VIEW TOP 100 GAMERS WORLDWIDE',
+                'modal_top100_title': 'Top 100 Global Gamers', 'modal_top100_desc': 'Touch any gamer card to view their full profile and stats!',
+                'gta_modal_title': 'GTA 6 Official Info', 'gta_date_title': '📅 Date', 'gta_date_val': 'November 19, 2026', 
+                'gta_char_title': '👥 Characters', 'gta_char_val': 'Jason and Lucia', 'gta_city_title': '🗺️ City', 'gta_city_val': 'Vice City (Leonida)',
+                'gta_plat_title': '🎮 Platforms', 'gta_plat_val': 'PS5, Xbox Series X/S', 'gta_note': '⚠️ Initially releasing only as Single-player.',
+                'mafia_modal_title': 'Mafia: The Old Country Info', 'mafia_date_title': 'Release Window', 
+                'mafia_date_desc': 'This game is scheduled to be officially released in <strong>2026</strong>.',
+                'mafia_story_title': 'Story & Setting', 'mafia_story_desc': 'The story revolves around the island of <strong>Sicily (Italy)</strong> in the 1900s.',
+                'mafia_gameplay_title': 'Gameplay', 'mafia_gameplay_desc': 'Contains highly realistic graphics thanks to <strong>Unreal Engine 5</strong> technology.',
+                'mafia_plat_title': 'Platforms', 'mafia_plat_desc': 'Releasing simultaneously for <strong>PS5, Xbox Series X/S</strong> and <strong>PC</strong>.',
+                'mafia_note': '💡 Special Note: Full voice acting will also be provided in Sicilian Italian.',
+                'btn_close_1': 'Close Window', 'btn_close_2': 'Close', 'btn_close_3': 'Close',
+                'about_title': 'About Us', 'about_desc': 'This website was created by:',
+                'footer_text': '© 2026 My ICT Project | Created By Chanithu | Pro Neon Edition'
+            },
+            'ta': {
+                'menu_btn': '☰ பட்டி', 'menu_home': '🏠 முகப்பு', 'menu_about': 'ℹ️ எங்களை பற்றி', 'menu_settings': '⚙️ அமைப்புகள்',
+                'setting_lang': '🌐 மொழி (Language)', 'setting_light': '☀️ பகல் பயன்முறை', 'setting_dark': '🌙 இருள் பயன்முறை',
+                'setting_music': '🎵 இசை:', 'setting_on': 'ஆன்', 'setting_off': 'ஆஃப்',
+                'setting_back': '⬅️ பின்செல்', 'setting_back_lang': '⬅️ பின்செல்',
+                'header_title': 'விளையாட்டு உலகம் (Game Zone)', 'nav_home': 'முகப்பு', 'cat_pc': 'கணினி விளையாட்டுகள்', 'nav_leaderboard': 'சிறந்த 100 வீரர்கள்',
+                'nav_about': 'எங்களை பற்றி', 'hero_title': '<span>GAMING ZONE</span> க்கு வரவேற்கிறோம்',
+                'hero_desc': '3D ஹாலோகிராஃபிக் UI உடன் சிறந்த PC விளையாட்டுகளை ஆராயுங்கள்.',
+                'search_title': 'உங்கள் விளையாட்டைத் தேடுங்கள்', 'search_placeholder': 'விளையாட்டின் பெயரை இங்கே எழுதவும்...',
+                'search_btn': 'தேடு', 'no_results': 'நீங்கள் தேடிய விளையாட்டு கிடைக்கவில்லை!',
+                'gta_desc': 'உலகப் புகழ்பெற்ற ஜிடிஏ தொடரின் புதிய விளையாட்டு.', 'mafia_desc': '1900 களில் அமைக்கப்பட்ட மாஃபியா தொடரின் புதிய அத்தியாயம்.',
+                'cyberpunk_desc': 'நைட் சிட்டியில் நடைபெறும் சூப்பர் ஆக்‌ஷன் ஆர்பிஜி விளையாட்டு.', 'rdr2_desc': '1899 அமெரிக்க வைல்ட் வெஸ்ட் அடிப்படையிலான விளையாட்டு.',
+                'witcher_desc': 'ஜெரால்ட் ஆஃப் ரிவியாவின் மர்மமான சாகச பயணம்.', 'valorant_desc': 'கலக விளையாட்டுகளால் உருவாக்கப்பட்ட பிரபலமான தந்திரோபாய துப்பாக்கி சுடும் விளையாட்டு.',
+                'cs2_desc': 'உலகின் முன்னணி துப்பாக்கி சுடும் விளையாட்டு CS:GO இன் அடுத்த தலைமுறை.', 'elden_desc': '2022 இன் சிறந்த விளையாட்டு விருதை வென்ற கற்பனை RPG.',
+                'gow_desc': 'நார்ஸ் புராணங்களின் அடிப்படையில் க்ராடோஸ் மற்றும் அவரது மகனின் பயணம்.', 'mc_desc': 'உங்கள் படைப்பாற்றலைக் காட்டக்கூடிய உலகின் மிகவும் பிரபலமான விளையாட்டு.',
+                'btn_more': 'மேலும் விவரங்கள்', 'leaderboard_title': 'சிறந்த வீரர் <span>தரவரிசை</span>', 'btn_top100': 'உலகெங்கிலும் உள்ள முதல் 100 வீரர்களைக் காண்க',
+                'modal_top100_title': 'முதல் 100 வீரர்கள்', 'modal_top100_desc': 'முழு விவரங்களைக் காண அட்டையைத் தொடவும்!',
+                'gta_modal_title': 'GTA 6 அதிகாரப்பூர்வ தகவல்', 'gta_date_title': '📅 தேதி', 'gta_date_val': 'நவம்பர் 19, 2026', 
+                'gta_char_title': '👥 பாத்திரங்கள்', 'gta_char_val': 'ஜேசன் மற்றும் லூசியா', 'gta_city_title': '🗺️ நகரம்', 'gta_city_val': 'வைஸ் சிட்டி',
+                'gta_plat_title': '🎮 தளங்கள்', 'gta_plat_val': 'PS5, Xbox Series X/S', 'gta_note': '⚠️ சிங்கிள் பிளேயராக மட்டுமே வெளியாகும்.',
+                'mafia_modal_title': 'மாஃபியா: அதிகாரப்பூர்வ தகவல்', 'mafia_date_title': 'வெளியீடு', 
+                'mafia_date_desc': 'இந்த விளையாட்டு <strong>2026</strong> இல் வெளியிடப்படும்.',
+                'mafia_story_title': 'கதை', 'mafia_story_desc': 'கதை 1900 களில் <strong>சிசிலியை</strong> சுற்றி வருகிறது.',
+                'mafia_gameplay_title': 'விளையாட்டு', 'mafia_gameplay_desc': '<strong>அன்ரியல் எஞ்சின் 5</strong> தொழில்நுட்பம் உள்ளது.',
+                'mafia_plat_title': 'தளங்கள்', 'mafia_plat_desc': '<strong>PS5, Xbox Series</strong> மற்றும் <strong>PC</strong> க்காக வெளியாகும்.',
+                'mafia_note': '💡 குறிப்பு: முழு குரல் நடிப்பும் சிசிலியன் இத்தாலிய மொழியில் வழங்கப்படும்.',
+                'btn_close_1': 'மூடு', 'btn_close_2': 'மூடு', 'btn_close_3': 'மூடு',
+                'about_title': 'எங்களை பற்றி', 'about_desc': 'இந்த இணையதளத்தை உருவாக்கியவர்:',
+                'footer_text': '© 2026 எனது ICT திட்டம் | சாநித்து உருவாக்கியது | Pro Neon Edition'
+            },
+            'ja': {
+                'menu_btn': '☰ メニュー', 'menu_home': '🏠 ホーム', 'menu_about': 'ℹ️ 概要', 'menu_settings': '⚙️ 設定',
+                'setting_lang': '🌐 言語 (Language)', 'setting_light': '☀️ ライトモード', 'setting_dark': '🌙 ダークモード',
+                'setting_music': '🎵 音楽:', 'setting_on': 'オン', 'setting_off': 'オフ',
+                'setting_back': '⬅️ 戻る', 'setting_back_lang': '⬅️ 戻る',
+                'header_title': 'ゲームゾーン (Game Zone)', 'nav_home': 'ホーム', 'cat_pc': 'PCゲーム', 'nav_leaderboard': 'トップ100ゲーマー',
+                'nav_about': '概要', 'hero_title': '<span>GAMING ZONE</span> へようこそ',
+                'hero_desc': '3DホログラフィックUIと多言語AIサポートでPCゲームを探索しましょう。',
+                'search_title': 'ゲームを検索', 'search_placeholder': 'ゲーム名を入力（例：GTA）...',
+                'search_btn': '検索', 'no_results': 'お探しのゲームは見つかりませんでした！',
+                'gta_desc': '世界的に有名なGTAシリーズの最新作。', 'mafia_desc': '1900年代を舞台にしたマフィアシリーズの最新作。',
+                'cyberpunk_desc': 'ナイトシティを舞台にした未来のスーパーアクションRPG。', 'rdr2_desc': '1899年のアメリカ西部を舞台にした壮大なゲーム。',
+                'witcher_desc': 'モンスターハンター、ゲラルトの神秘的な冒険。', 'valorant_desc': 'Riot Gamesが作成した大人気の5v5タクティカルシューター。',
+                'cs2_desc': '世界をリードする競技シューティングゲーム、CS:GOの次世代版。', 'elden_desc': '2022年のゲーム・オブ・ザ・イヤーを受賞したファンタジーRPG。',
+                'gow_desc': '北欧神話に基づくクレイトスとその息子の旅。', 'mc_desc': '創造性を発揮できる世界で最も人気のあるサンドボックスゲーム。',
+                'btn_more': '詳細を見る', 'leaderboard_title': 'トップゲーマー <span>ランキング</span>', 'btn_top100': '世界のトップ100ゲーマーを見る',
+                'modal_top100_title': 'トップ100 グローバルゲーマー', 'modal_top100_desc': 'カードをタッチして詳細なプロフィールを確認！',
+                'gta_modal_title': 'GTA 6 公式情報', 'gta_date_title': '📅 日付', 'gta_date_val': '2026年11月19日', 
+                'gta_char_title': '👥 キャラクター', 'gta_char_val': 'ジェイソンとルシア', 'gta_city_title': '🗺️ 都市', 'gta_city_val': 'バイスシティ',
+                'gta_plat_title': '🎮 プラットフォーム', 'gta_plat_val': 'PS5, Xbox Series X/S', 'gta_note': '⚠️ 最初はシングルプレイヤーのみのリリース。',
+                'mafia_modal_title': 'マフィア 公式情報', 'mafia_date_title': 'リリース時期', 
+                'mafia_date_desc': 'このゲームは<strong>2026年</strong>にリリース予定です。',
+                'mafia_story_title': 'ストーリー', 'mafia_story_desc': '物語は1900年代の<strong>シチリア島（イタリア）</strong>を中心に展開します。',
+                'mafia_gameplay_title': 'ゲームプレイ', 'mafia_gameplay_desc': '<strong>Unreal Engine 5</strong>により、非常にリアルなグラフィックを実現。',
+                'mafia_plat_title': 'プラットフォーム', 'mafia_plat_desc': '<strong>PS5, Xbox Series</strong>、および<strong>PC</strong>で同時リリース。',
+                'mafia_note': '💡 特別メモ：完全な音声はシチリアのイタリア語で提供されます。',
+                'btn_close_1': '閉じる', 'btn_close_2': '閉じる', 'btn_close_3': '閉じる',
+                'about_title': '概要 (About Us)', 'about_desc': 'このウェブサイトの作成者：',
+                'footer_text': '© 2026 私のICTプロジェクト | Chanithuが作成 | Pro Neon Edition'
+            }
+        };
+
+        function changeLanguage(lang) {
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if(translations[lang] && translations[lang][key]) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+            
+            const placeholders = document.querySelectorAll('[data-i18n-placeholder]');
+            placeholders.forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if(translations[lang] && translations[lang][key]) {
+                    el.setAttribute('placeholder', translations[lang][key]);
+                }
+            });
+            
+            closeLanguageMenu();
+            playLaserSFX(900);
+        }
+
+        // --- 3. Hero Particle Canvas ---
+        const canvas = document.getElementById('hero-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function initCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = canvas.offsetHeight;
+        }
+        window.addEventListener('resize', initCanvas);
+        initCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 1;
+                this.vx = (Math.random() - 0.5) * 0.8;
+                this.vy = (Math.random() - 0.5) * 0.8;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+            }
+            draw() {
+                ctx.fillStyle = '#1fa2ff';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+        for (let i = 0; i < 40; i++) particles.push(new Particle());
+
+        function renderCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(renderCanvas);
+        }
+        renderCanvas();
+
+        // --- TOP 100 GAMERS LOGIC ---
+        const allGamers = [];
+        function initTop100Gamers() {
+            const flags = ['🇱🇰','🇱🇰','🇱🇰','🇱🇰','🇱🇰','🇱🇰','🇺🇸','🇬🇧','🇯🇵','🇰🇷','🇮🇳','🇨🇳','🇷🇺','🇧🇷','🇩🇪']; 
+            const fNames = ['Shadow','Cyber','Ninja','Viper','Ghost','Demon','Dragon','Titan','Neon','Dark','Matrix','Zero'];
+            const lNames = ['Pro','Slayer','King','Queen','X','99','Max','Gamer','Lord','Wolf','Hunter'];
+            const games = ['GTA VI Online', 'Mafia: TOC', 'Valorant', 'Cyber Warfare', 'Free Fire', 'PUBG'];
+
+            for(let i = 1; i <= 100; i++) {
+                let flag = flags[Math.floor(Math.random() * flags.length)];
+                let name = fNames[Math.floor(Math.random() * fNames.length)] + '_' + lNames[Math.floor(Math.random() * lNames.length)] + (Math.floor(Math.random() * 100));
+                
+                if(i===1) { name = "ShadowX_Pro"; flag = "🇱🇰"; }
+                if(i===2) { name = "Viper_Vixen"; flag = "🇬🇧"; }
+                if(i===3) { name = "NeonRacer_99"; flag = "🇯🇵"; }
+                if(i===4) { name = "CyberGhost_LK"; flag = "🇱🇰"; }
+                
+                allGamers.push({
+                    rank: i,
+                    name: name,
+                    flag: flag,
+                    winRate: (90 - (i*0.3)).toFixed(1) + '%',
+                    xp: 15000 - (i * 110),
+                    game: games[Math.floor(Math.random() * games.length)],
+                    avatar: `https://i.pravatar.cc/150?u=${name}`,
+                    bio: `${name} is an elite ranked gamer hailing from ${flag}. Known for extreme tactical gameplay in ${games[Math.floor(Math.random() * games.length)]}. Achieved legendary status during the 2025 World Championships.`
+                });
+            }
+        }
+        initTop100Gamers();
+
+        function openTop100Modal() {
+            playLaserSFX(950);
+            document.getElementById("top100Modal").style.display = "block";
+            const grid = document.getElementById("top100-grid");
+            grid.innerHTML = ""; 
+
+            allGamers.forEach((gamer) => {
+                let rankStyle = gamer.rank === 1 ? 'border-color: #ffd700; color: #ffd700;' : 
+                                gamer.rank === 2 ? 'border-color: #c0c0c0; color: #c0c0c0;' : 
+                                gamer.rank === 3 ? 'border-color: #cd7f32; color: #cd7f32;' : '';
+                
+                let cardHTML = `
+                    <div class="player-card" onclick="viewGamerDetails(${gamer.rank})">
+                        <span class="player-badge-rank" style="${rankStyle}">RANK #${gamer.rank}</span>
+                        <img src="${gamer.avatar}" class="player-avatar" alt="${gamer.name}" draggable="false">
+                        <div class="player-name">${gamer.name} ${gamer.flag}</div>
+                        <div class="player-stats-row"><span>Main Game:</span> <strong>${gamer.game}</strong></div>
+                        <div class="player-stats-row"><span>Win Rate:</span> <strong style="color: #00f3ff;">${gamer.winRate}</strong></div>
+                        <div class="player-stats-row"><span>Total Score:</span> <strong>${gamer.xp} XP</strong></div>
+                    </div>
+                `;
+                grid.innerHTML += cardHTML;
+            });
+        }
+        
+        function closeTop100Modal() { document.getElementById("top100Modal").style.display = "none"; }
+
+        function viewGamerDetails(rank) {
+            playLaserSFX(1200);
+            const gamer = allGamers[rank - 1];
+            const detailModal = document.getElementById("gamerDetailModal");
+            const content = document.getElementById("gamer-detail-content");
+            
+            content.innerHTML = `
+                <div class="gamer-detail-box">
+                    <div class="gamer-detail-header">
+                        <div class="gamer-info-text">
+                            <h2>${gamer.name} ${gamer.flag}</h2>
+                            <p style="color: var(--accent-color); font-weight: bold;">World Rank: #${gamer.rank}</p>
+                            <p><strong>Main Game:</strong> ${gamer.game}</p>
+                            <p><strong>Win Rate:</strong> <span style="color: #00f3ff;">${gamer.winRate}</span></p>
+                            <p><strong>XP Points:</strong> ${gamer.xp}</p>
+                        </div>
+                        <img src="${gamer.avatar}" alt="${gamer.name}" style="float: right;" draggable="false">
+                    </div>
+                    <div class="gamer-bio">
+                        <h4 style="color: var(--primary-color); margin-bottom: 5px;">Biography</h4>
+                        ${gamer.bio}
+                    </div>
+                    <button class="close-modal-btn" onclick="closeGamerDetails()">Close Profile</button>
+                </div>
+            `;
+            detailModal.style.display = "block";
+        }
+        function closeGamerDetails() { document.getElementById("gamerDetailModal").style.display = "none"; }
+
+
+        // --- Navigation & Other Modals ---
+        function openGtaModal() { document.getElementById("gtaModal").style.display = "block"; playLaserSFX(900); }
+        function closeGtaModal() { document.getElementById("gtaModal").style.display = "none"; }
+        function openMafiaModal() { document.getElementById("mafiaModal").style.display = "block"; playLaserSFX(900); }
+        function closeMafiaModal() { document.getElementById("mafiaModal").style.display = "none"; }
+        function openAboutModal() { document.getElementById("aboutModal").style.display = "block"; playLaserSFX(900); }
+        function closeAboutModal() { document.getElementById("aboutModal").style.display = "none"; }
+
+        window.onclick = function(event) {
+            if (event.target == document.getElementById("gtaModal")) closeGtaModal();
+            if (event.target == document.getElementById("mafiaModal")) closeMafiaModal();
+            if (event.target == document.getElementById("aboutModal")) closeAboutModal();
+            if (event.target == document.getElementById("top100Modal")) closeTop100Modal();
+            if (event.target == document.getElementById("gamerDetailModal")) closeGamerDetails();
+        }
+
+        function searchGame() {
+            let input = document.getElementById('gameSearch').value.trim().toLowerCase();
+            let cards = document.getElementsByClassName('game-card');
+            let hasResults = false;
+            let noResultsMsg = document.getElementById('noResultsMsg');
+            
+            for (let i = 0; i < cards.length; i++) {
+                let title = cards[i].getElementsByTagName('h2')[0].innerText.toLowerCase();
+                let keywords = cards[i].getAttribute('data-keywords') || "";
+                if (title.includes(input) || keywords.toLowerCase().includes(input)) {
+                    cards[i].style.display = "block";  hasResults = true;
+                } else {
+                    cards[i].style.display = "none"; 
+                }
+            }
+            noResultsMsg.style.display = (!hasResults && input !== "") ? "block" : "none";
+        }
+
+        // --- ADVANCED GEMINI-X CHATBOT ENGINE ---
+        const chatLauncher = document.getElementById('chat-launcher');
+        const chatWidget = document.getElementById('chat-widget');
+        const closeChat = document.getElementById('close-chat');
+        const chatMessages = document.getElementById('chat-messages');
+        const chatInput = document.getElementById('chat-input');
+
+        chatLauncher.onclick = () => { chatWidget.classList.toggle('active'); playLaserSFX(1000); };
+        closeChat.onclick = () => chatWidget.classList.remove('active');
+
+        function handleKeyPress(e) { if (e.key === 'Enter') sendMessage(); }
+        function sendQuickMsg(text) { chatInput.value = text; sendMessage(); }
+
+        const gameDB = {
+            "gta 6": { title: "Grand Theft Auto VI", badge: "Nov 2026", img: "https://images.unsplash.com/photo-1605901309584-818e25960b8f?auto=format&fit=crop&w=600&q=80", desc: "Rockstar Games විසින් නිර්මාණය වන Vice City පසුබිම් කරගත් open-world ක්‍රියාදාම ක්‍රීඩාවයි.", specs: "🎮 Platforms: PS5, Xbox Series X/S" },
+            "mafia": { title: "Mafia: The Old Country", badge: "2026", img: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=600&q=80", desc: "1900 දශකයේ Sicily දූපතේ අපරාධ කල්ලි පසුබිම් කරගත් ක්‍රීඩාවකි.", specs: "🎮 Platforms: PC, PS5, Xbox Series" },
+            "free fire": { title: "Garena Free Fire", badge: "Battle Royale", img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=80", desc: "ක්‍රීඩකයින් 50 දෙනෙකු දූපතකට බැස අවසානය දක්වා ජීවත් වීමට සටන් කරන ක්‍රීඩාවකි.", specs: "📱 Platforms: Android, iOS" },
+        };
+
+        async function sendMessage() {
+            const text = chatInput.value.trim();
+            if (!text) return;
+            appendMsg(text, 'user');
+            chatInput.value = '';
+            playLaserSFX(400);
+
+            const typingId = showTypingIndicator();
+            setTimeout(async () => {
+                const response = await processAdvancedQuery(text);
+                removeTypingIndicator(typingId);
+                appendMsg(response, 'bot');
+                playLaserSFX(1200);
+            }, 1200);
+        }
+
+        function appendMsg(text, sender) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `msg ${sender}`;
+            msgDiv.innerHTML = text;
+            chatMessages.appendChild(msgDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            const id = 'typing-' + Date.now();
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'msg bot typing-indicator';
+            typingDiv.id = id;
+            typingDiv.innerHTML = `<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>`;
+            chatMessages.appendChild(typingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            return id;
+        }
+        function removeTypingIndicator(id) {
+            const elem = document.getElementById(id);
+            if (elem) elem.remove();
+        }
+
+        async function processAdvancedQuery(input) {
+            const cleanQuery = input.toLowerCase();
+
+            for (let key in gameDB) {
+                if (cleanQuery.includes(key)) {
+                    const game = gameDB[key];
+                    return `
+                        <div>Here is the Advanced Data Card for <strong>${game.title}</strong>:</div>
+                        <div class="chat-game-card">
+                            <img src="${game.img}" draggable="false" style="pointer-events: none;" class="chat-game-banner" alt="${game.title}">
+                            <div class="chat-game-body">
+                                <div class="chat-game-title">${game.title} <span class="chat-game-badge">${game.badge}</span></div>
+                                <div class="chat-game-details">${game.desc}</div>
+                                <div class="chat-game-specs">${game.specs}</div>
+                            </div>
+                        </div>`;
+                }
+            }
+
+            return `I'm sorry, but that is a <strong>not correct answer</strong> to my knowledge base. Please try searching for a recognized game in our database.`;
+        }
+    </script>
+</body>
+</html>
